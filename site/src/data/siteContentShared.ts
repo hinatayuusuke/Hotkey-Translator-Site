@@ -86,8 +86,8 @@ const releaseAssetName = 'Hotkey-Translator-online.zip'
 
 export const productReleases = {
   latest: {
-    version: 'v1.0.13',
-    tag: 'v1.0.13',
+    version: 'v1.0.14',
+    tag: 'v1.0.14',
   },
   stable: {
     version: 'v1.0.1',
