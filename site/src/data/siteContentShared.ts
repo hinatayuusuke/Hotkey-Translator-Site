@@ -36,7 +36,6 @@ export type SiteContent = {
     title: string
     description: string
     downloadLabel: string
-    stableDownloadLabel: string
     osLabel: string
     imageAlt: Record<'original' | 'overlay', string>
   }
@@ -89,10 +88,6 @@ export const productReleases = {
     version: 'v1.0.14',
     tag: 'v1.0.14',
   },
-  stable: {
-    version: 'v1.0.1',
-    tag: 'v1.0.1',
-  },
 } as const
 
 function getReleaseDownloadUrl(tag: string) {
@@ -106,9 +101,6 @@ export const externalLinks = {
   // WHY: The visible version and download URL share one release definition so
   // a release update cannot leave the call-to-action label pointing elsewhere.
   download: getReleaseDownloadUrl(productReleases.latest.tag),
-  // NOTE: V1.0.1 remains exposed separately because V1.0.2 changes the
-  // translation feature set and the release notes direct some users back here.
-  stableDownload: getReleaseDownloadUrl(productReleases.stable.tag),
   releases: `${repositoryRoot}/releases`,
   repository: repositoryRoot,
   sourceRepository: 'https://github.com/hinatayuusuke/Hotkey-Translator',

@@ -159,12 +159,6 @@ function App() {
                   {productReleases.latest.version}
                 </span>
               </a>
-              <a className="button-secondary flex-col gap-0.5" href={externalLinks.stableDownload} target="_blank" rel="noreferrer">
-                <span>{content.hero.stableDownloadLabel}</span>
-                <span className="text-xs font-medium tracking-[0.08em] text-stone-500">
-                  {productReleases.stable.version}
-                </span>
-              </a>
               <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">
                 <svg
                   aria-hidden="true"

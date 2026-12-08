@@ -879,3 +879,36 @@
 ### Migration
 - Existing contributors should switch to Node.js 22.23.4 or a newer 22.x patch before installing dependencies.
 - Official advisory: https://nodejs.org/en/blog/vulnerability/october-2026-security-releases
+
+**2026-12-08 10:25 (Asia/Taipei) — Remove stable-release download link**
+### Summary
+- Removed the stable-release download link from both site languages.
+
+### Context / Goal
+- The stable-release link pointed to an unavailable lowercase tag URL.
+- Remove the stable download entry point as requested.
+
+### Changes
+- Removed the stable download button and its version display.
+- Removed the unused stable release definition, URL, explanatory comment, label type, and translated labels.
+
+### Files Touched
+- `site/src/App.tsx` — removed the stable download button.
+- `site/src/data/siteContentShared.ts` — removed stable release metadata, URL, and label type.
+- `site/src/data/siteContent.ja.ts` — removed the Japanese stable download label.
+- `site/src/data/siteContent.en.ts` — removed the English stable download label.
+- `.agent/changes.md` — appended this task entry.
+
+### Behavioral Impact
+- Japanese and English pages now show only the latest-release download button in the hero section.
+- Existing GitHub Releases and the latest-release download URL are unchanged.
+
+### Risk & Mitigation
+- Risk: Users lose the dedicated stable-release shortcut.
+- Mitigation: The general Releases link remains available for browsing older versions.
+
+### Tests / Verification
+- Ran `npm run build` in `site/`; TypeScript checking and the Vite production build succeeded.
+- Ran `git diff --check`; no whitespace errors were reported.
+- Confirmed source and production output contain no remaining stable download references.
+- GitHub Pages deployment was not performed; changes remain local.
